@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #postsContainer {
+            display: grid;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .post-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .post-id {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .post-title {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .post-body {
+            color: #555;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .user-id {
+            color: #007bff;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="getData()">Fetch Data</button>
+    <div id="postsContainer"></div>
+
+    <script>
+        function getData(){
+            var URL = 'https://jsonplaceholder.typicode.com/posts';
+            var requestOption = {method: 'GET'};
+            var container = document.getElementById('postsContainer');
+            
+            // Show loading message
+            container.innerHTML = '<p>Loading...</p>';
+
+            fetch(URL, requestOption)
+            .then(response => response.json())
+            .then(data => {
+                // Clear container
+                container.innerHTML = '';
+                
+                // Display only first 10 posts (like in your image)
+                data.slice(0, 10).forEach(post => {
+                    var postCard = document.createElement('div');
+                    postCard.className = 'post-card';
+                    
+                    postCard.innerHTML = `
+                        <div class="post-id">ID: ${post.id}</div>
+                        <div class="post-title">${post.title}</div>
+                        <div class="post-body">${post.body}</div>
+                        <div class="user-id">User ID: ${post.userId}</div>
+                    `;
+                    
+                    container.appendChild(postCard);
+                });
+            })
+            .catch(error => {
+                container.innerHTML = '<p>Error fetching data: ' + error + '</p>';
+                console.log(error);
+            });
+        }
+    </script>
+</body>
+</html>
